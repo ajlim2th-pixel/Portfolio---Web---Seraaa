@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Core Base & Layering Architecture
+   - Layer 0  (z-0) : Fixed full-viewport interactive HTML5 Canvas
+   - Layer 10 (z-10): Decoupled foreground portfolio sections
+   - Layer 20 (z-20): Bare floating left-side vertical navigation rail
+   - Layer 30 (z-30): Floating bottom-right engine HUD
+   - Layer 50 (z-50): All-projects directory modal
+   ========================================================================== */
+
+:root {
+  --bg-void: #020204;
+  --surface-glass: rgba(10, 10, 12, 0.75);
+  --surface-card: rgba(17, 17, 20, 0.88);
+  --aura-cyan: #38bdf8;
+  --aura-deep: #0284c7;
+  --node-gold: #facc15;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  background-color: var(--bg-void);
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.font-pixel {
+  font-family: 'VT323', 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+section[id] {
+  scroll-margin-top: 3.5rem;
+}
+
+/* ==========================================================================
+   Bare Floating Left-Side Vertical Navigation Rail
+   ========================================================================== */
+
+.side-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(148, 163, 184, 0.52);
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  transition: color 180ms ease, transform 180ms ease, text-shadow 180ms ease;
+}
+
+.side-nav-link::before {
+  content: '';
+  width: 10px;
+  height: 1px;
+  background-color: rgba(148, 163, 184, 0.28);
+  transition: width 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.side-nav-link:hover {
+  color: rgba(241, 245, 249, 0.9);
+  transform: translateX(3px);
+}
+
+.side-nav-link.is-active {
+  color: #38bdf8;
+  transform: translateX(4px);
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.45), 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.side-nav-link.is-active::before {
+  width: 20px;
+  background-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+
+/* ==========================================================================
+   Engine HUD
+   ========================================================================== */
+
+.engine-hud {
+  background: rgba(5, 7, 12, 0.76);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.engine-hud[data-mode="player"] {
+  border-color: rgba(250, 204, 21, 0.48);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75), 0 0 24px rgba(250, 204, 21, 0.14);
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.status-dot {
+  animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ==========================================================================
+   Section I: Dual-Profile Cursor-Origin Wave Avatar, Tech Stack & AI Stack
+   ========================================================================== */
+
+.avatar-stage {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  border-radius: 1.5rem;
+  padding: 6px;
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(255, 255, 255, 0.06), rgba(2, 132, 199, 0.16));
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  cursor: pointer;
+}
+
+.avatar-stage:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.85), 0 0 34px rgba(56, 189, 248, 0.2);
+}
+
+.avatar-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  background: #07090e;
+}
+
+.avatar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stack-chip {
+  background: rgba(17, 17, 20, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
+}
+
+.stack-chip:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+  background: rgba(22, 24, 30, 0.92);
+  transform: translateY(-2px);
+}
+
+.ai-tool-card {
+  background: rgba(17, 17, 20, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.ai-tool-card:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+  transform: translateY(-2px);
+}
+
+
+/* ==========================================================================
+   Section II: 360-Degree 3D Cylindrical Project Carousel
+   ========================================================================== */
+/* ==========================================================================
+   Section II: Tight Fanned 360-Degree Overlapping Project Deck
+   ========================================================================== */
+
+.carousel-viewport {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: visible;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.carousel-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.carousel-rotor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.project-card-3d {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 344px;
+  min-height: 292px;
+  margin-left: -172px;
+  margin-top: -146px;
+  text-align: left;
+  /* Near-solid obsidian fill so tucked side cards never bleed through the front card */
+  background: rgba(11, 11, 14, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 1.15rem;
+  padding: 1.5rem;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.78);
+  will-change: transform, opacity;
+  transition: border-color 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.project-card-3d.is-side-clickable {
+  filter: brightness(0.76);
+}
+
+.project-card-3d.is-side-clickable:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.85), 0 0 24px rgba(56, 189, 248, 0.14);
+  filter: brightness(0.95);
+}
+
+.project-card-3d.is-active {
+  border-color: rgba(56, 189, 248, 0.46);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.92), 0 0 32px rgba(56, 189, 248, 0.16);
+  filter: brightness(1);
+}
+
+.project-card-3d.is-active:hover {
+  border-color: rgba(125, 211, 252, 0.72);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.95), 0 0 38px rgba(56, 189, 248, 0.24);
+}
+
+/* ==========================================================================
+   Section III: Centered Prominent Glowing GWA Badge
+   ========================================================================== */
+
+.gwa-highlight-badge {
+  background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.16), rgba(17, 17, 20, 0.92) 74%);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.08), 0 0 26px rgba(2, 132, 199, 0.18);
+}
+
+.gwa-value {
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.55), 0 0 8px rgba(125, 211, 252, 0.35);
+}
+
+/* ==========================================================================
+   Section IV: GitHub 52x7 Contribution Heatmap Matrix
+   ========================================================================== */
+
+.contrib-matrix {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 3px;
+  min-width: 680px;
+}
+
+.contrib-cell {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+
+.contrib-cell:hover {
+  transform: scale(1.25);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.contrib-level-0 { background-color: rgba(255, 255, 255, 0.045); }
+.contrib-level-1 { background-color: #0c4a6e; }
+.contrib-level-2 { background-color: #0284c7; }
+.contrib-level-3 { background-color: #10b981; }
+.contrib-level-4 { background-color: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.55); }
+
+@media (max-width: 640px) {
+  .avatar-stage {
+    width: 216px;
+    height: 216px;
+  }
+
+ .carousel-viewport {
+    height: 330px;
+  }
+
+  .project-card-3d {
+    width: 276px;
+    min-height: 276px;
+    margin-left: -138px;
+    margin-top: -138px;
+    padding: 1.25rem;
+  }
+
+
+
+
+}
+
+

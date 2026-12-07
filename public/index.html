@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alwyn Lim (Seraaa) · Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            void: '#020204',
+            obsidian: '#111114',
+            aura: {
+              light: '#7dd3fc',
+              DEFAULT: '#38bdf8',
+              deep: '#0284c7'
+            },
+            solar: {
+              light: '#fef08a',
+              DEFAULT: '#facc15'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-void text-slate-100 selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- =======================================================================
+       LAYER 0: INTERACTIVE BACKGROUND ENGINE (Fixed Full-Viewport Canvas)
+       ======================================================================= -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- =======================================================================
+       LAYER 20: BARE FLOATING LEFT-SIDE VERTICAL NAVIGATION RAIL
+       ======================================================================= -->
+  <nav
+    id="side-nav"
+    aria-label="Section Navigation"
+    class="fixed left-6 top-1/2 -translate-y-1/2 z-20 hidden md:flex flex-col items-start gap-5 pointer-events-none font-mono-tech text-xs"
+  >
+    <a href="#profile" data-section="profile" class="side-nav-link is-active pointer-events-auto">I. Profile</a>
+    <a href="#projects" data-section="projects" class="side-nav-link pointer-events-auto">II. Projects</a>
+    <a href="#education" data-section="education" class="side-nav-link pointer-events-auto">III. Education</a>
+    <a href="#contributions" data-section="contributions" class="side-nav-link pointer-events-auto">IV. Contributions</a>
+  </nav>
+
+  <!-- =======================================================================
+       LAYER 10: DECOUPLED FOREGROUND PORTFOLIO SECTIONS
+       ======================================================================= -->
+  <main
+    id="app-shell"
+    class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 md:pl-48 xl:pl-6 pt-16 sm:pt-20 pb-32 flex flex-col gap-24 sm:gap-28 pointer-events-none"
+  >
+
+    <!-- =====================================================================
+         SECTION I — PROFILE (Name -> Wave Avatar -> Bio -> Tech Stack -> AI Stack)
+         ===================================================================== -->
+    <section id="profile" class="flex flex-col items-center text-center gap-7 pt-2">
+      <div class="w-full flex items-center justify-center gap-3 font-mono-tech text-[11px] tracking-[0.26em] text-sky-400/90 uppercase">
+        <span class="h-px w-8 bg-sky-400/30"></span>
+        <span>I — PROFILE</span>
+        <span class="h-px w-8 bg-sky-400/30"></span>
+      </div>
+
+    
+      <!-- 1. Name & Alias -->
+      <div class="flex flex-col items-center gap-3">
+        <h1 class="font-pixel text-3xl sm:text-5xl md:text-6xl font-bold tracking-wider text-slate-100 drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)]">
+          Alwyn Lim
+        </h1>
+        <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0a0a0c]/75 backdrop-blur-md border border-white/10 font-mono-tech text-xs tracking-[0.2em] text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+          <span>Seraaa</span>
+        </div>
+      </div>
+
+      <!-- 2. Dual-Profile Interactive Avatar (Cursor-Origin Slow Wave Reveal) -->
+      <div class="flex flex-col items-center gap-3">
+        <div
+          id="wave-avatar-stage"
+          class="avatar-stage pointer-events-auto"
+          role="img"
+          tabindex="0"
+          aria-label="Alwyn James R. Lim dual portrait — hover or tap to reveal Seraaa character avatar"
+        >
+          <div class="avatar-inner">
+            <svg
+              id="wave-avatar-svg"
+              class="avatar-svg"
+              viewBox="0 0 320 320"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <filter id="avatar-wave-filter" x="-15%" y="-15%" width="130%" height="130%">
+                  <feTurbulence
+                    id="avatar-turbulence"
+                    type="fractalNoise"
+                    baseFrequency="0.014 0.022"
+                    numOctaves="2"
+                    seed="7"
+                    result="noise"
+                  />
+                  <feDisplacementMap
+                    id="avatar-displacement"
+                    in="SourceGraphic"
+                    in2="noise"
+                    scale="0"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                  />
+                </filter>
+
+                <clipPath id="avatar-wave-clip" clipPathUnits="userSpaceOnUse">
+                  <path id="avatar-wave-path" d="M 160 160 Z" />
+                </clipPath>
+
+                <linearGradient id="placeholder-real-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0d1320" />
+                  <stop offset="100%" stop-color="#050608" />
+                </linearGradient>
+
+                <linearGradient id="placeholder-char-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#082f49" />
+                  <stop offset="100%" stop-color="#05080f" />
+                </linearGradient>
+              </defs>
+
+              <g id="avatar-filter-group">
+                <g id="avatar-layer-real">
+                  <rect width="320" height="320" fill="url(#placeholder-real-bg)" />
+                  <g id="avatar-fallback-real">
+                    <circle cx="160" cy="118" r="42" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.5" />
+                    <path d="M84 268 C88 206, 232 206, 236 268" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.5" />
+                    <text x="160" y="294" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.2">
+                      [REAL_FACE_PHOTO_PLACEHOLDER]
+                    </text>
+                  </g>
+                  <image
+                    id="avatar-img-real"
+                    href=""
+                    width="320"
+                    height="320"
+                    preserveAspectRatio="xMidYMid slice"
+                    style="display: none;"
+                  />
+                </g>
+
+                <g id="avatar-layer-char" clip-path="url(#avatar-wave-clip)">
+                  <rect width="320" height="320" fill="url(#placeholder-char-bg)" />
+                  <g id="avatar-fallback-char">
+                    <polygon points="160,64 232,106 232,190 160,232 88,190 88,106" fill="none" stroke="rgba(56,189,248,0.5)" stroke-width="1.5" />
+                    <circle cx="160" cy="148" r="28" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.5" />
+                    <text x="160" y="152" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">
+                      SERAAA
+                    </text>
+                    <text x="160" y="294" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.2">
+                      [CHARACTER_AVATAR_PLACEHOLDER]
+                    </text>
+                  </g>
+                  <image
+                    id="avatar-img-char"
+                    href=""
+                    width="320"
+                    height="320"
+                    preserveAspectRatio="xMidYMid slice"
+                    style="display: none;"
+                  />
+                </g>
+
+                <path
+                  id="avatar-wave-crest"
+                  d=""
+                  fill="none"
+                  stroke="rgba(125, 211, 252, 0.55)"
+                  stroke-width="2"
+                  opacity="0"
+                />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        
+      </div>
+
+      <!-- 3. Short Bio Description -->
+      <div class="pointer-events-auto max-w-2xl bg-[#0a0a0c]/75 backdrop-blur-md border border-white/10 rounded-2xl px-6 py-5 shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
+        <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed font-light">
+          I am a first-year Computer Engineering student at Bulacan State University who builds whatever software applications and hardware systems I can imagine.
+        </p>
+      </div>
+
+      <!-- 4. Tech Stack -->
+      <div class="pointer-events-auto w-full max-w-3xl bg-[#0a0a0c]/75 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6 shadow-[0_14px_45px_rgba(0,0,0,0.58)] flex flex-col gap-4">
+        <div class="flex items-center justify-start border-b border-white/[0.08] pb-3">
+          <span class="font-mono-tech text-xs tracking-[0.2em] text-slate-200 uppercase">
+            Tech Stack
+          </span>
+        </div>
+
+        <div id="profile-tech-stack" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- Populated dynamically by portfolio-ui.js -->
+        </div>
+      </div>
+
+      <!-- 5. AI Stack -->
+      <div class="pointer-events-auto w-full max-w-3xl bg-[#0a0a0c]/75 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6 shadow-[0_14px_45px_rgba(0,0,0,0.58)] flex flex-col gap-4">
+        <div class="flex items-center justify-start border-b border-white/[0.08] pb-3">
+          <span class="font-mono-tech text-xs tracking-[0.2em] text-slate-200 uppercase">
+            AI Stack
+          </span>
+        </div>
+
+        <div id="profile-ai-stack" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+          <!-- Populated dynamically by portfolio-ui.js -->
+        </div>
+      </div>
+
+    <!-- =====================================================================
+         SECTION II — PROJECTS (3-Spin Entrance on Arrival & Side-Card Clicks)
+         ===================================================================== -->
+    <section id="projects" class="flex flex-col gap-6">
+      <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <h2 class="font-mono-tech text-xs sm:text-sm tracking-[0.24em] text-slate-100 uppercase">
+          II — PROJECTS
+        </h2>
+        <button
+          id="open-all-projects-btn"
+          type="button"
+          class="pointer-events-auto font-mono-tech text-[11px] sm:text-xs tracking-[0.18em] text-sky-400 hover:text-sky-300 transition-colors uppercase cursor-pointer"
+        >
+          ALL PROJECTS →
+        </button>
+      </div>
+
+      <div class="relative pointer-events-auto flex flex-col items-center">
+        <div
+          id="project-carousel-viewport"
+          class="carousel-viewport"
+          aria-label="360-degree rotatable project showcase"
+        >
+          <div id="project-carousel-rotor" class="carousel-rotor">
+            <!-- Dynamically populated 3D project cards via portfolio-ui.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION III — EDUCATION (Larger BulSU Logo & Centered Highlighted GWA)
+         ===================================================================== -->
+    <section id="education" class="flex flex-col gap-6">
+      <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <h2 class="font-mono-tech text-xs sm:text-sm tracking-[0.24em] text-slate-100 uppercase">
+          III — EDUCATION
+        </h2>
+        <span class="font-mono-tech text-[11px] tracking-[0.18em] text-slate-500 uppercase">
+          ACADEMIC RECORD
+        </span>
+      </div>
+
+      <div id="education-list" class="flex flex-col gap-4">
+        <!-- Populated dynamically by portfolio-ui.js -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION IV — GITHUB CONTRIBUTIONS (Intact)
+         ===================================================================== -->
+    <section id="contributions" class="flex flex-col gap-6">
+      <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <h2 class="font-mono-tech text-xs sm:text-sm tracking-[0.24em] text-slate-100 uppercase">
+          IV — GITHUB
+        </h2>
+        <span id="github-total-readout" class="font-mono-tech text-[11px] tracking-[0.16em] text-slate-400 tabular-nums uppercase">
+          LOADING MATRIX...
+        </span>
+      </div>
+
+      <a
+        id="github-contrib-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group relative pointer-events-auto block bg-[#0a0a0c]/75 backdrop-blur-md border border-white/10 hover:border-sky-400/45 rounded-2xl p-5 sm:p-6 transition-colors shadow-[0_16px_50px_rgba(0,0,0,0.6)]"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5 font-mono-tech text-xs text-slate-300">
+            <svg class="w-4 h-4 text-slate-200" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+            <span id="github-handle-label" class="tracking-wider">ajlim2th-pixel</span>
+          </div>
+
+          <span class="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.2em] uppercase px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 opacity-85 group-hover:opacity-100 group-hover:bg-sky-500/20 transition-all">
+            VIEW GITHUB PROFILE ↗
+          </span>
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <div id="github-contrib-matrix" class="contrib-matrix"></div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[10px] tracking-wider text-slate-400">
+          <span id="github-cell-hover-readout" class="tabular-nums">
+            CLICK OR TAP MATRIX TO OPEN GITHUB PROFILE
+          </span>
+          <div class="flex items-center gap-1.5">
+            <span>LESS</span>
+            <span class="contrib-cell contrib-level-0"></span>
+            <span class="contrib-cell contrib-level-1"></span>
+            <span class="contrib-cell contrib-level-2"></span>
+            <span class="contrib-cell contrib-level-3"></span>
+            <span class="contrib-cell contrib-level-4"></span>
+            <span>MORE</span>
+          </div>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       LAYER 50: ALL PROJECTS INDEX MODAL
+       ======================================================================= -->
+  <div
+    id="all-projects-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="all-projects-title"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-3xl max-h-[82vh] overflow-y-auto bg-[#0a0a0c] border border-white/15 rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+        <h3 id="all-projects-title" class="font-mono-tech text-xs sm:text-sm tracking-[0.22em] text-slate-100 uppercase">
+          II — ALL PROJECTS DIRECTORY
+        </h3>
+        <button
+          id="close-all-projects-btn"
+          type="button"
+          class="font-mono-tech text-xs px-3 py-1 rounded-lg border border-white/10 text-slate-300 hover:border-sky-400/50 hover:text-sky-300 transition-colors cursor-pointer"
+        >
+          CLOSE [✕]
+        </button>
+      </div>
+      <div id="all-projects-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       LAYER 30 (BOTTOM-RIGHT): MINIMALIST INTERACTIVE ENGINE HUD (INTACT)
+       ======================================================================= -->
+ 
+
+  <button
+    id="hud-toggle-btn"
+    type="button"
+    data-mode="ai"
+    aria-live="polite"
+    class="engine-hud fixed bottom-5 right-5 z-30 pointer-events-auto rounded-full px-4 py-2 font-mono-tech text-[11px] tracking-wider text-slate-200 hover:border-sky-400/50 hover:text-sky-200 transition-colors cursor-pointer select-none"
+  >
+  PRESS SPACE TO TAKE CONTROL
+  </button>
+
+  <!-- Decoupled Module Scripts -->
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/portfolio-ui.js"></script>
+</body>
+</html>
