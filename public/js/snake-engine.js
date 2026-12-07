@@ -254,8 +254,15 @@ export class SnakeBackgroundEngine {
   _handleResize() {
     clearTimeout(this._resizeTimeout);
     this._resizeTimeout = setTimeout(() => {
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+
+      // Ignore iOS Safari address bar expand/collapse height jitters
+      if (nextWidth === this.width && Math.abs(nextHeight - this.height) < 120) {
+        return;
+      }
+
       this._resize();
-      // Keep energy node safely inside new viewport bounds
       const margin = this.config.gridSize * 2;
       this.node.x = clamp(this.node.x, margin, Math.max(margin, this.width - margin));
       this.node.y = clamp(this.node.y, margin, Math.max(margin, this.height - margin));

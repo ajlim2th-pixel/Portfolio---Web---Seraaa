@@ -554,8 +554,15 @@ function initProjectCarousel() {
         </div>
 
         <div class="flex items-start gap-3.5">
-          <div class="w-11 h-11 shrink-0 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-sky-300">
-            ${getProjectIconSvg(project.icon)}
+          <div class="w-11 h-11 shrink-0 rounded-xl overflow-hidden flex items-center justify-center text-sky-300">
+            <img
+              data-project-logo="${project.logoPath || ''}"
+              alt="${project.title} logo"
+              class="w-full h-full object-contain hidden"
+            />
+            <span class="w-full h-full rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center">
+              ${getProjectIconSvg(project.icon)}
+            </span>
           </div>
           <h3 class="font-mono-tech text-sm sm:text-[15px] font-semibold text-slate-100 leading-snug pt-0.5">
             ${project.title}
@@ -644,6 +651,11 @@ function initProjectCarousel() {
       )
       .join('');
   }
+document.querySelectorAll('img[data-project-logo]').forEach((imgEl) => {
+    const path = imgEl.dataset.projectLogo;
+    if (path) resolveLogoImage(imgEl, path);
+  });
+
 
   function computeDeckMetrics() {
     if (window.innerWidth <= 640) {
@@ -892,7 +904,6 @@ function resolveLogoImage(imgEl, basePath) {
   tryNext();
 }
 
-
 function initEducation() {
   const listEl = document.getElementById('education-list');
   if (!listEl) return;
@@ -924,11 +935,12 @@ function initEducation() {
         <article class="pointer-events-auto bg-[#0a0a0c]/75 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-[0_16px_50px_rgba(0,0,0,0.6)]">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="flex items-center gap-5 sm:gap-6 text-left">
-              <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-[#111114] border border-white/10 p-2 flex items-center justify-center overflow-hidden shadow-lg">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
                 <img
                   data-edu-logo="${item.logoPath || ''}"
                   alt="${item.institution} seal"
-                  class="w-full h-full object-contain hidden"
+                  style="transform: scale(${item.logoScale || 1});"
+                  class="w-full h-full object-contain rounded-full hidden"
                 />
                 <span class="font-mono-tech text-xs tracking-widest text-sky-400/80 uppercase text-center leading-tight">
                   ${item.fallbackText || 'EDU'}
@@ -962,7 +974,6 @@ function initEducation() {
     if (path) resolveLogoImage(imgEl, path);
   });
 }
-
 /* ============================================================================
    6. SECTION IV: GITHUB 52x7 CONTRIBUTION HEATMAP
    ============================================================================ */

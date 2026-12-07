@@ -53,6 +53,7 @@ education: [
       program: 'Bachelor of Science in Computer Engineering (BS CpE)',
       detail: '1st Year · Current Program',
       logoPath: '/assets/bulsu-logo.png',
+      logoScale: 1.18,
       fallbackText: 'BULSU',
       badgeLabel: 'GWA',
       badgeValue: '1.45',
@@ -64,6 +65,7 @@ education: [
       program: 'Bachelor of Industrial Technology, Major in Computer Technology',
       detail: 'Previous Program · Shifted to Computer Engineering',
       logoPath: '/assets/bulsu-logo.png',
+      logoScale: 1.18,
       fallbackText: 'BULSU'
     },
     {
@@ -72,6 +74,7 @@ education: [
       program: 'Science, Technology, Engineering, and Mathematics (STEM)',
       detail: 'Senior High School',
       logoPath: '/assets/smcm-logo.jpg',
+      logoScale: 1,
       fallbackText: 'SMCM'
     }
   ],
@@ -88,7 +91,8 @@ education: [
       platform: 'github',
       badgeLabel: 'View on GitHub',
       url: '[GITHUB_REPO_URL]',
-      icon: 'wallet'
+      icon: 'wallet',
+      logoPath: '/assets/logos/magastos-logo.png'
     },
     {
       id: 'carinderia-counter',
@@ -98,7 +102,8 @@ education: [
       platform: 'web',
       badgeLabel: 'Live Website ↗',
       url: '[LIVE_SITE_URL]',
-      icon: 'grid'
+      icon: 'grid',
+      logoPath: '/assets/logos/carinderia-counter.png'
     },
     {
       id: 'seratap-nfc',
@@ -108,7 +113,8 @@ education: [
       platform: 'github',
       badgeLabel: 'View on GitHub',
       url: '[GITHUB_REPO_URL]',
-      icon: 'waves'
+      icon: 'waves',
+      logoPath: '/assets/logos/seratap-nfc.png'
     },
     {
       id: 'project-slot-4',
@@ -118,7 +124,8 @@ education: [
       platform: 'web',
       badgeLabel: 'Live Website ↗',
       url: '[LIVE_SITE_URL]',
-      icon: 'cpu'
+      icon: 'cpu',
+      logoPath: '/assets/logos/project-4.png'
     },
     {
       id: 'project-slot-5',
@@ -128,7 +135,8 @@ education: [
       platform: 'github',
       badgeLabel: 'View on GitHub',
       url: '[GITHUB_REPO_URL]',
-      icon: 'terminal'
+      icon: 'terminal',
+      logoPath: '/assets/logos/project-5.png'
     },
     {
       id: 'project-slot-6',
@@ -138,7 +146,8 @@ education: [
       platform: 'web',
       badgeLabel: 'Live Website ↗',
       url: '[LIVE_SITE_URL]',
-      icon: 'circuit'
+      icon: 'circuit',
+      logoPath: '/assets/logos/project-6.png'
     }
   ]
 };

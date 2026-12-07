@@ -340,4 +340,56 @@ section[id] {
 
 }
 
+/* Prevent accidental horizontal scroll on iOS */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
 
+/* Use dynamic viewport height so iOS Safari's address bar doesn't clip the canvas */
+#bg-canvas,
+canvas#snake-canvas {
+  width: 100vw;
+  height: 100dvh;
+}
+
+/* Allow smooth vertical page scroll while supporting horizontal carousel swipes */
+#project-carousel-viewport {
+  touch-action: pan-y;
+}
+
+/* Make the 52x7 GitHub heatmap horizontally scrollable on small screens */
+#github-contrib-matrix {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+
+/* Mobile Layout Adjustments (iPhone / narrow viewports) */
+@media (max-width: 768px) {
+  /* Hide the left vertical nav rail so it never overlaps cards */
+  aside,
+  nav#side-nav {
+    display: none !important;
+  }
+
+  /* Compact 3D project cards for iPhone widths */
+  .project-card-3d {
+    width: min(82vw, 310px) !important;
+    padding: 1.15rem !important;
+  }
+
+  #project-carousel-viewport {
+    min-height: 320px;
+  }
+}
+
+/* Hide keyboard-only "PRESS SPACE TO TAKE CONTROL" pill on touch-only devices (iOS) */
+@media (hover: none) and (pointer: coarse) {
+  #control-hint-btn,
+  #hud-control-pill {
+    display: none !important;
+  }
+}
