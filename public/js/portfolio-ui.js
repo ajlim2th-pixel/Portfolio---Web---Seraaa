@@ -4,8 +4,8 @@
  * Modular Foreground Controller:
  *  1. Left-Side Vertical Rail Scroll-Spy
  *  2. Section I: Cursor-Originated Slow Liquid Wave Avatar + Tech Stack & AI Stack
- *  3. Section II: 360° 3D Project Deck (1080° spin strictly on arrival at section)
- *  4. Section III: Enlarged Official BulSU Logo & Centered Highlighted GWA
+ *  3. Section II: Tight Fanned 360° Project Deck (1080° spin on arrival)
+ *  4. Section III: Multi-Entry Education Renderer
  *  5. Section IV: Interactive 52x7 GitHub Contribution Heatmap
  * ============================================================================
  */
@@ -22,129 +22,57 @@ function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-/* ============================================================================
-   INLINE VECTOR BRAND LOGOS (Zero External Dependencies)
-   ============================================================================ */
-function getTechLogoSvg(id) {
-  const logos = {
-    html: `
-      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-        <path d="M4 3h16l-1.45 16.2L12 21l-6.55-1.8L4 3z" fill="#E34F26"/>
-        <path d="M12 4.4v15.1l5.2-1.44L18.42 4.4H12z" fill="#EF652A"/>
-        <path d="M12 10.6H8.95l-.2-2.2H12V6.3H6.5l.62 6.5H12v-2.2zm0 5.55l-.01.003-2.42-.65-.15-1.7H7.3l.28 3.35L12 18.4v-2.25z" fill="#EBEBEB"/>
-        <path d="M12 10.6v2.2h2.7l-.25 2.7-2.45.65v2.25l4.42-1.25.55-6.55H12zm0-4.3v2.1h5.35l.18-2.1H12z" fill="#FFFFFF"/>
-      </svg>
-    `,
-    css: `
-      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-        <path d="M4 3h16l-1.45 16.2L12 21l-6.55-1.8L4 3z" fill="#1572B6"/>
-        <path d="M12 4.4v15.1l5.2-1.44L18.42 4.4H12z" fill="#33A9DC"/>
-        <path d="M12 10.5H8.8l-.18-2.05H12V6.4H6.5l.58 6.15H12V10.5zm0 5.65l-2.4-.65-.15-1.65H7.35l.28 3.25L12 18.4v-2.25z" fill="#EBEBEB"/>
-        <path d="M12 10.5v2.05h2.65l-.25 2.95-2.4.65v2.25l4.4-1.25.6-6.65H12zm0-4.1v2.05h5.3l.18-2.05H12z" fill="#FFFFFF"/>
-      </svg>
-    `,
-    javascript: `
-      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-        <rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#F7DF1E"/>
-        <path d="M10.8 16.9c0 1.45-.85 2.2-2.25 2.2-1.05 0-1.75-.45-2.15-1.15l1.35-.82c.25.43.5.75 1.02.75.48 0 .78-.2.78-.98V11.2h1.25v5.7zm5.62.2c0 1.32-.95 2-2.45 2-1.22 0-2.08-.52-2.55-1.35l1.3-.78c.32.52.7.85 1.32.85.55 0 .92-.22.92-.62 0-.45-.35-.62-1.12-.95l-.42-.18c-1.2-.5-1.95-1.12-1.95-2.4 0-1.2.92-2.08 2.32-2.08 1.02 0 1.75.35 2.25 1.25l-1.22.78c-.28-.48-.58-.68-1.03-.68-.48 0-.78.3-.78.68 0 .45.3.65 1.02.95l.42.18c1.4.58 2.15 1.18 2.15 2.35z" fill="#0B0C10"/>
-      </svg>
-    `,
-    nodejs: `
-      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2.4L20.3 7.2v9.6L12 21.6 3.7 16.8V7.2L12 2.4z" fill="#5FA04E" fill-opacity="0.18" stroke="#5FA04E" stroke-width="1.7"/>
-        <path d="M9.2 15.6V8.6l5.6 6.8V8.4" stroke="#86EFAC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    `,
-    kotlin: `
-      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-        <defs>
-          <linearGradient id="kotlin-grad" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#38BDF8"/>
-            <stop offset="50%" stop-color="#7F52FF"/>
-            <stop offset="100%" stop-color="#E44857"/>
-          </linearGradient>
-        </defs>
-        <path d="M3.5 3.5h17L12 12l8.5 8.5h-17v-17z" fill="url(#kotlin-grad)"/>
-      </svg>
-    `,
-    java: `
-      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-        <path d="M10.4 3.5c1.4 1.3-.8 2.5.4 3.9m3.2-3.4c1.2 1.2-.7 2.2.3 3.4" stroke="#FB923C" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M6.5 10.5h9.5v4a4.2 4.2 0 0 1-4.2 4.2h-1.1a4.2 4.2 0 0 1-4.2-4.2v-4z" stroke="#38BDF8" stroke-width="1.6" fill="#38BDF8" fill-opacity="0.14"/>
-        <path d="M16 11.4h1.6a2 2 0 0 1 0 4H16" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M5 20.5c3.5.9 9.5.9 13 0" stroke="#FB923C" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-    `,
-    cpp: `
-      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2.4L20.3 7.2v9.6L12 21.6 3.7 16.8V7.2L12 2.4z" fill="#00599C" fill-opacity="0.28" stroke="#60A5FA" stroke-width="1.6"/>
-        <path d="M11.8 9.2a3.4 3.4 0 1 0 0 5.6" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M13.6 12h2.4m-1.2-1.2v2.4m2.7-1.2h2.4m-1.2-1.2v2.4" stroke="#93C5FD" stroke-width="1.35" stroke-linecap="round"/>
-      </svg>
-    `,
-    python: `
-      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-        <path d="M11.9 3.5c-3.1 0-2.9 1.35-2.9 1.35v1.5h3v.55H7.2S4.8 6.65 4.8 10.2c0 3.55 2.05 3.4 2.05 3.4h1.25v-1.75s-.07-2.05 2-2.05h3.5s1.95.03 1.95-1.9V5.45S15.85 3.5 11.9 3.5zm-1.65 1.15a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3z" fill="#38BDF8"/>
-        <path d="M12.1 20.5c3.1 0 2.9-1.35 2.9-1.35v-1.5h-3v-.55h4.8s2.4.25 2.4-3.3c0-3.55-2.05-3.4-2.05-3.4h-1.25v1.75s.07 2.05-2 2.05h-3.5s-1.95-.03-1.95 1.9v2.45S8.15 20.5 12.1 20.5zm1.65-1.15a.65.65 0 1 1 0-1.3.65.65 0 0 1 0 1.3z" fill="#FACC15"/>
-      </svg>
-    `
-  };
-  return logos[id] || '';
-}
-
-function getAiLogoSvg(id) {
-  const logos = {
-    'codex-pro': `
-      <svg class="w-5 h-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3L12 3z"/>
-        <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 10.2l2.3 1.8-2.3 1.8m4.2 0h2.8"/>
-      </svg>
-    `,
-    'gemini-plus': `
-      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-        <defs>
-          <linearGradient id="gemini-star" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#7DD3FC"/>
-            <stop offset="55%" stop-color="#38BDF8"/>
-            <stop offset="100%" stop-color="#818CF8"/>
-          </linearGradient>
-        </defs>
-        <path d="M12 2.5C12.7 8.1 15.9 11.3 21.5 12c-5.6.7-8.8 3.9-9.5 9.5-.7-5.6-3.9-8.8-9.5-9.5 5.6-.7 8.8-3.9 9.5-9.5z" fill="url(#gemini-star)"/>
-      </svg>
-    `,
-    claude: `
-      <svg class="w-5 h-5 shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <path d="M12 3.2v17.6M3.2 12h17.6M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/>
-        <circle cx="12" cy="12" r="2.2" fill="#0A0A0C" stroke="currentColor" stroke-width="1.6"/>
-      </svg>
-    `
-  };
-  return logos[id] || '';
-}
-
-function getProjectIconSvg(type) {
-  const icons = {
-    wallet: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 12h5"/>',
-    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-    waves: '<path stroke-linecap="round" stroke-linejoin="round" d="M8.5 16.5a5 5 0 0 1 0-9m7 9a5 5 0 0 0 0-9M5.5 19.5a9.5 9.5 0 0 1 0-15m13 15a9.5 9.5 0 0 0 0-15"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
-    cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path stroke-linecap="round" d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4M18 9h4m-4 6h4"/>',
-    terminal: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-5-6-5m8 12h8"/>',
-    circuit: '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 6h8M6 8v6a4 4 0 0 0 4 4h6"/>'
-  };
-
-  return `
-    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-      ${icons[type] || icons.cpu}
-    </svg>
-  `;
-}
-
 function getGithubMarkSvg() {
   return `
     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
     </svg>
   `;
+}
+
+function resolveLogoImage(imgEl, basePath) {
+  const wrapper = imgEl.parentElement;
+  const cleanBase = String(basePath || '').replace(/\.[^/.]+$/, '');
+  const fileName = cleanBase.split('/').pop();
+  const candidates = [
+    basePath,
+    `/assets/logos/${fileName}.svg`,
+    `/assets/logos/${fileName}.png`,
+    `/assets/logos/${fileName}.webp`,
+    `/assets/logos/${fileName}.jpg`,
+    `/assets/${fileName}.svg`,
+    `/assets/${fileName}.png`,
+    `/assets/${fileName}.webp`,
+    `/assets/${fileName}.jpg`
+  ].filter(Boolean);
+
+  const queue = [...new Set(candidates)];
+  let index = 0;
+
+  function tryNext() {
+    if (index >= queue.length) {
+      imgEl.remove();
+      if (wrapper) wrapper.classList.add('hidden');
+      return;
+    }
+    const candidate = queue[index++];
+    const probe = new Image();
+    probe.onload = () => {
+      imgEl.src = candidate;
+      imgEl.classList.remove('hidden');
+      if (wrapper) wrapper.classList.remove('hidden');
+    };
+    probe.onerror = tryNext;
+    probe.src = candidate;
+  }
+
+  if (queue.length === 0) {
+    imgEl.remove();
+    if (wrapper) wrapper.classList.add('hidden');
+    return;
+  }
+
+  tryNext();
 }
 
 /* ============================================================================
@@ -197,7 +125,11 @@ function initSideNavScrollSpy() {
   updateActiveOnScroll();
 }
 
+/* ============================================================================
+   2. SECTION I: TECH STACK & AI STACK
+   ============================================================================ */
 function buildLogoMarkup(item) {
+  if (!item.logoPath) return '';
   return `
     <div class="w-6 h-6 shrink-0 flex items-center justify-center">
       <img
@@ -205,11 +137,8 @@ function buildLogoMarkup(item) {
         alt="${item.name} logo"
         loading="lazy"
         class="w-6 h-6 object-contain"
-        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+        onerror="this.parentElement.classList.add('hidden');"
       />
-      <span class="hidden w-6 h-6 rounded-md bg-white/[0.06] border border-white/10 font-mono-tech text-[9px] text-slate-400 flex items-center justify-center">
-        ${item.short}
-      </span>
     </div>
   `;
 }
@@ -227,7 +156,7 @@ function initProfileStacks() {
           <span class="font-mono-tech text-xs text-slate-200 tracking-wide">${tech.name}</span>
         </div>
       `
-  )
+      )
       .join('');
   }
 
@@ -258,6 +187,7 @@ function initProfileStacks() {
       .join('');
   }
 }
+
 /* ============================================================================
    3. SECTION I: CURSOR-ORIGINATED SLOW LIQUID WAVE AVATAR REVEAL
    ============================================================================ */
@@ -271,17 +201,19 @@ function initWaveAvatar() {
 
   const imgReal = document.getElementById('avatar-img-real');
   const imgChar = document.getElementById('avatar-img-char');
-  const fallbackReal = document.getElementById('avatar-fallback-real');
-  const fallbackChar = document.getElementById('avatar-fallback-char');
 
   if (!stage || !turbulence || !displacement || !wavePath) return;
 
-  function attachAsset(paths, svgImgEl, fallbackEl) {
+  function attachAsset(paths, svgImgEl) {
+    if (!svgImgEl) return;
     const candidates = Array.isArray(paths) ? paths : [paths];
     let idx = 0;
 
     function tryNext() {
-      if (idx >= candidates.length) return;
+      if (idx >= candidates.length) {
+        svgImgEl.style.display = 'none';
+        return;
+      }
       const src = candidates[idx++];
       if (!src) return tryNext();
 
@@ -289,7 +221,6 @@ function initWaveAvatar() {
       probe.onload = () => {
         svgImgEl.setAttribute('href', src);
         svgImgEl.style.display = 'block';
-        if (fallbackEl) fallbackEl.style.display = 'none';
       };
       probe.onerror = tryNext;
       probe.src = src;
@@ -298,11 +229,10 @@ function initWaveAvatar() {
     tryNext();
   }
 
-  attachAsset(PORTFOLIO_CONFIG.profile.realFacePath, imgReal, fallbackReal);
+  attachAsset(PORTFOLIO_CONFIG.profile.realFacePath, imgReal);
   attachAsset(
     [PORTFOLIO_CONFIG.profile.characterAvatarPath, '/assets/character-avatar.png'],
-    imgChar,
-    fallbackChar
+    imgChar
   );
 
   const BOX = 320;
@@ -475,9 +405,6 @@ function initWaveAvatar() {
 }
 
 /* ============================================================================
-   4. SECTION II: 360° 3D PROJECT DECK (STRICT ARRIVAL 1080° SPIN)
-   ============================================================================ */
-/* ============================================================================
    4. SECTION II: TIGHT FANNED 360° PROJECT DECK (CLICK SIDE CARDS TO CENTER)
    ============================================================================ */
 function initProjectCarousel() {
@@ -491,8 +418,12 @@ function initProjectCarousel() {
 
   if (!viewport || !rotor) return;
 
-  const projects = PORTFOLIO_CONFIG.projects;
+  const projects = PORTFOLIO_CONFIG.projects.filter(
+    (p) => p.title && !p.title.includes('PLACEHOLDER')
+  );
   const count = projects.length;
+  if (count === 0) return;
+
   const stepAngle = 360 / count;
 
   let currentAngle = 0;
@@ -536,16 +467,32 @@ function initProjectCarousel() {
 
   function createProjectCardMarkup(project) {
     const tagsHtml = project.tags
-      .map(
-        (tag) =>
-          `<span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono-tech text-[10px] tracking-[0.14em] text-slate-200 uppercase">${tag}</span>`
-      )
+      .map((tag) => {
+        const isCommission = tag.trim().toUpperCase().includes('COMMISSION');
+        const tagClasses = isCommission
+          ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+          : 'bg-white/[0.06] border-white/10 text-slate-200';
+
+        return `<span class="px-2.5 py-1 rounded-full border font-mono-tech text-[10px] tracking-[0.14em] uppercase ${tagClasses}">${tag}</span>`;
+      })
       .join('');
 
     const badgeIcon =
       project.platform === 'github'
         ? getGithubMarkSvg()
         : '<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>';
+
+    const logoMarkup = project.logoPath
+      ? `
+          <div class="w-11 h-11 shrink-0 rounded-xl overflow-hidden flex items-center justify-center">
+            <img
+              data-project-logo="${project.logoPath}"
+              alt="${project.title} logo"
+              class="w-full h-full object-contain hidden"
+            />
+          </div>
+        `
+      : '';
 
     return `
       <div class="flex flex-col gap-4">
@@ -554,16 +501,7 @@ function initProjectCarousel() {
         </div>
 
         <div class="flex items-start gap-3.5">
-          <div class="w-11 h-11 shrink-0 rounded-xl overflow-hidden flex items-center justify-center text-sky-300">
-            <img
-              data-project-logo="${project.logoPath || ''}"
-              alt="${project.title} logo"
-              class="w-full h-full object-contain hidden"
-            />
-            <span class="w-full h-full rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center">
-              ${getProjectIconSvg(project.icon)}
-            </span>
-          </div>
+          ${logoMarkup}
           <h3 class="font-mono-tech text-sm sm:text-[15px] font-semibold text-slate-100 leading-snug pt-0.5">
             ${project.title}
           </h3>
@@ -598,7 +536,6 @@ function initProjectCarousel() {
     el.dataset.index = String(index);
     el.innerHTML = createProjectCardMarkup(project);
 
-    // Clicking any card mid-1080° spin immediately stops the spin and brings it to the center
     el.addEventListener('pointerdown', (e) => {
       if (!introSpin.active) return;
       e.stopPropagation();
@@ -607,7 +544,6 @@ function initProjectCarousel() {
       targetAngle = getShortestTargetForIndex(index, currentAngle);
     });
 
-    // Click left or right card -> bring to middle; click middle card -> open project URL
     el.addEventListener('click', (e) => {
       if (performance.now() < suppressClickUntil) {
         e.preventDefault();
@@ -651,11 +587,11 @@ function initProjectCarousel() {
       )
       .join('');
   }
-document.querySelectorAll('img[data-project-logo]').forEach((imgEl) => {
+
+  document.querySelectorAll('img[data-project-logo]').forEach((imgEl) => {
     const path = imgEl.dataset.projectLogo;
     if (path) resolveLogoImage(imgEl, path);
   });
-
 
   function computeDeckMetrics() {
     if (window.innerWidth <= 640) {
@@ -701,7 +637,6 @@ document.querySelectorAll('img[data-project-logo]').forEach((imgEl) => {
       const scale = 0.8 + 0.2 * ((cosR + 1) * 0.5);
       const zIndex = Math.round((cosR + 1) * 50);
 
-      // Keep center card and immediate left/right neighbors crisp; fade rear cards cleanly
       let opacity;
       if (absRel <= visibleSpan) {
         opacity = 1 - (absRel / visibleSpan) * 0.16;
@@ -725,7 +660,6 @@ document.querySelectorAll('img[data-project-logo]').forEach((imgEl) => {
     requestAnimationFrame(updateCarouselTransforms);
   }
 
-  // Strict Arrival Trigger for 1080° Spin
   if (projectsSection) {
     let userScrolledOrNavigated = false;
 
@@ -782,7 +716,6 @@ document.querySelectorAll('img[data-project-logo]').forEach((imgEl) => {
     }
   }
 
-  // Pointer Drag Support (only captures pointer once actual drag > 6px begins)
   viewport.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     isPointerDown = true;
@@ -811,7 +744,7 @@ document.querySelectorAll('img[data-project-logo]').forEach((imgEl) => {
     }
   });
 
-  function endDrag(e) {
+  function endDrag() {
     if (!isPointerDown) return;
     if (isDragging) {
       suppressClickUntil = performance.now() + 80;
@@ -867,43 +800,6 @@ document.querySelectorAll('img[data-project-logo]').forEach((imgEl) => {
 /* ============================================================================
    5. SECTION III: MULTI-ENTRY EDUCATION RENDERER
    ============================================================================ */
-
-function resolveLogoImage(imgEl, basePath) {
-  const cleanBase = String(basePath || '').replace(/\.[^/.]+$/, '');
-  const fileName = cleanBase.split('/').pop();
-  const candidates = [
-    basePath,
-    `/assets/logos/${fileName}.svg`,
-    `/assets/logos/${fileName}.png`,
-    `/assets/logos/${fileName}.webp`,
-    `/assets/logos/${fileName}.jpg`,
-    `/assets/${fileName}.svg`,
-    `/assets/${fileName}.png`,
-    `/assets/${fileName}.webp`,
-    `/assets/${fileName}.jpg`
-  ].filter(Boolean);
-
-  const queue = [...new Set(candidates)];
-  let index = 0;
-
-  function tryNext() {
-    if (index >= queue.length) return;
-    const candidate = queue[index++];
-    const probe = new Image();
-    probe.onload = () => {
-      imgEl.src = candidate;
-      imgEl.classList.remove('hidden');
-      if (imgEl.nextElementSibling) {
-        imgEl.nextElementSibling.classList.add('hidden');
-      }
-    };
-    probe.onerror = tryNext;
-    probe.src = candidate;
-  }
-
-  tryNext();
-}
-
 function initEducation() {
   const listEl = document.getElementById('education-list');
   if (!listEl) return;
@@ -931,21 +827,24 @@ function initEducation() {
           `
         : '';
 
+      const logoMarkup = item.logoPath
+        ? `
+            <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
+              <img
+                data-edu-logo="${item.logoPath}"
+                alt="${item.institution} seal"
+                style="transform: scale(${item.logoScale || 1});"
+                class="w-full h-full object-contain rounded-full hidden"
+              />
+            </div>
+          `
+        : '';
+
       return `
         <article class="pointer-events-auto bg-[#0a0a0c]/75 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-[0_16px_50px_rgba(0,0,0,0.6)]">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="flex items-center gap-5 sm:gap-6 text-left">
-              <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
-                <img
-                  data-edu-logo="${item.logoPath || ''}"
-                  alt="${item.institution} seal"
-                  style="transform: scale(${item.logoScale || 1});"
-                  class="w-full h-full object-contain rounded-full hidden"
-                />
-                <span class="font-mono-tech text-xs tracking-widest text-sky-400/80 uppercase text-center leading-tight">
-                  ${item.fallbackText || 'EDU'}
-                </span>
-              </div>
+              ${logoMarkup}
 
               <div class="flex flex-col gap-1.5">
                 <h3 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight">
@@ -974,6 +873,7 @@ function initEducation() {
     if (path) resolveLogoImage(imgEl, path);
   });
 }
+
 /* ============================================================================
    6. SECTION IV: GITHUB 52x7 CONTRIBUTION HEATMAP
    ============================================================================ */
@@ -1003,7 +903,6 @@ async function initGithubContributions() {
     const raw = await res.json();
     const allDays = Array.isArray(raw.contributions) ? raw.contributions : [];
 
-    // Keep exact 52 weeks x 7 days = 364 squares
     days = allDays.slice(-364).map((d) => ({
       date: d.date,
       count: Number(d.count) || 0,
@@ -1015,7 +914,6 @@ async function initGithubContributions() {
         ? raw.total.lastYear
         : days.reduce((sum, d) => sum + d.count, 0);
   } catch {
-    // Graceful procedural fallback if API is unreachable
     source = 'preview';
     const today = new Date();
     for (let i = 363; i >= 0; i--) {
