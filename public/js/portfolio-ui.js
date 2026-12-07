@@ -979,43 +979,78 @@ async function initGithubContributions() {
   linkEl.href = profileUrl;
   if (handleEl) handleEl.textContent = username;
 
+  let days = [];
+  let total = 0;
+  let source = 'live';
+
   try {
-    const res = await fetch(`/api/github/contributions?username=${encodeURIComponent(username)}`);
-    const data = await res.json();
+    const res = await fetch(
+      `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`
+    );
+    if (!res.ok) throw new Error('GitHub API request failed');
 
-    if (totalEl) {
-      const suffix = data.source === 'live' ? 'CONTRIBUTIONS (12M)' : 'CONTRIBUTIONS · PREVIEW MATRIX';
-      totalEl.textContent = `${data.total.toLocaleString()} ${suffix}`;
-    }
+    const raw = await res.json();
+    const allDays = Array.isArray(raw.contributions) ? raw.contributions : [];
 
-    const fragment = document.createDocumentFragment();
-    data.days.forEach((day) => {
-      const cell = document.createElement('span');
-      cell.className = `contrib-cell contrib-level-${day.level}`;
-      cell.dataset.date = day.date;
-      cell.dataset.count = String(day.count);
-      fragment.appendChild(cell);
-    });
+    // Keep exact 52 weeks x 7 days = 364 squares
+    days = allDays.slice(-364).map((d) => ({
+      date: d.date,
+      count: Number(d.count) || 0,
+      level: Math.min(4, Math.max(0, Number(d.level) || 0))
+    }));
 
-    matrixEl.innerHTML = '';
-    matrixEl.appendChild(fragment);
-
-    matrixEl.addEventListener('mouseover', (e) => {
-      const cell = e.target.closest('.contrib-cell');
-      if (!cell || !hoverReadout) return;
-      const count = Number(cell.dataset.count);
-      const label = count === 1 ? 'contribution' : 'contributions';
-      hoverReadout.textContent = `${cell.dataset.date} // ${count} ${label}`;
-    });
-
-    matrixEl.addEventListener('mouseleave', () => {
-      if (hoverReadout) {
-        hoverReadout.textContent = 'CLICK OR TAP MATRIX TO OPEN GITHUB PROFILE';
-      }
-    });
+    total =
+      raw.total && typeof raw.total.lastYear === 'number'
+        ? raw.total.lastYear
+        : days.reduce((sum, d) => sum + d.count, 0);
   } catch {
-    if (totalEl) totalEl.textContent = 'MATRIX OFFLINE';
+    // Graceful procedural fallback if API is unreachable
+    source = 'preview';
+    const today = new Date();
+    for (let i = 363; i >= 0; i--) {
+      const dt = new Date(today);
+      dt.setDate(today.getDate() - i);
+      const count = (i * 7) % 5 === 0 ? ((i % 4) + 1) : 0;
+      const level = count === 0 ? 0 : Math.min(4, count);
+      days.push({
+        date: dt.toISOString().slice(0, 10),
+        count,
+        level
+      });
+      total += count;
+    }
   }
+
+  if (totalEl) {
+    const suffix = source === 'live' ? 'CONTRIBUTIONS (12M)' : 'CONTRIBUTIONS · PREVIEW MATRIX';
+    totalEl.textContent = `${total.toLocaleString()} ${suffix}`;
+  }
+
+  const fragment = document.createDocumentFragment();
+  days.forEach((day) => {
+    const cell = document.createElement('span');
+    cell.className = `contrib-cell contrib-level-${day.level}`;
+    cell.dataset.date = day.date;
+    cell.dataset.count = String(day.count);
+    fragment.appendChild(cell);
+  });
+
+  matrixEl.innerHTML = '';
+  matrixEl.appendChild(fragment);
+
+  matrixEl.addEventListener('mouseover', (e) => {
+    const cell = e.target.closest('.contrib-cell');
+    if (!cell || !hoverReadout) return;
+    const count = Number(cell.dataset.count);
+    const label = count === 1 ? 'contribution' : 'contributions';
+    hoverReadout.textContent = `${cell.dataset.date} // ${count} ${label}`;
+  });
+
+  matrixEl.addEventListener('mouseleave', () => {
+    if (hoverReadout) {
+      hoverReadout.textContent = 'CLICK OR TAP MATRIX TO OPEN GITHUB PROFILE';
+    }
+  });
 }
 
 /* ============================================================================
