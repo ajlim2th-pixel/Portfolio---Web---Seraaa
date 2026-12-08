@@ -370,7 +370,6 @@ canvas#snake-canvas {
 /* Mobile Layout Adjustments (iPhone / narrow viewports) */
 @media (max-width: 768px) {
   /* Hide the left vertical nav rail so it never overlaps cards */
-  aside,
   nav#side-nav {
     display: none !important;
   }
