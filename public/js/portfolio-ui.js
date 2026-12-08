@@ -11,6 +11,7 @@
  */
 
 import { PORTFOLIO_CONFIG } from './portfolio-config.js';
+import { initTourWithAlwyn } from './tour-alwyn.js';
 
 const TWO_PI = Math.PI * 2;
 
@@ -795,6 +796,16 @@ function initProjectCarousel() {
   computeDeckMetrics();
   window.addEventListener('resize', computeDeckMetrics, { passive: true });
   requestAnimationFrame(updateCarouselTransforms);
+
+  window.__portfolioCarousel = {
+    getProjects: () => projects,
+    getActiveIndex: () => getActiveIndex(targetAngle),
+    focusIndex: (idx) => {
+      if (idx < 0 || idx >= count) return;
+      introSpin.active = false;
+      targetAngle = getShortestTargetForIndex(idx, currentAngle);
+    }
+  };
 }
 
 /* ============================================================================
@@ -931,7 +942,7 @@ async function initGithubContributions() {
   }
 
   if (totalEl) {
-    const suffix = source === 'live' ? 'CONTRIBUTIONS (12M)' : 'CONTRIBUTIONS · PREVIEW MATRIX';
+    const suffix = source === 'live' ? 'CONTRIBUTIONS' : 'CONTRIBUTIONS · PREVIEW MATRIX';
     totalEl.textContent = `${total.toLocaleString()} ${suffix}`;
   }
 
@@ -972,6 +983,9 @@ function initPortfolioUI() {
   initProjectCarousel();
   initEducation();
   initGithubContributions();
+  initTourWithAlwyn();
+  
+  
 }
 
 if (document.readyState === 'loading') {

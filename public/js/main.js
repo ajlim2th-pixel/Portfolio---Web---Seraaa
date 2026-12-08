@@ -23,6 +23,14 @@ function isTypingInFormField(target) {
   return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
 }
 
+function isTourElement(target) {
+  return Boolean(
+    target &&
+      typeof target.closest === 'function' &&
+      target.closest('#tour-alwyn-root, #tour-replay-btn, #tour-resume-btn')
+  );
+}
+
 function initPortfolioEngine() {
   const canvas = document.getElementById('bg-canvas');
   const toggleBtn = document.getElementById('hud-toggle-btn');
@@ -36,13 +44,16 @@ function initPortfolioEngine() {
       mode === 'player'
         ? 'WASD / ARROWS TO MOVE // ESC TO EXIT'
         : 'PRESS SPACE TO TAKE CONTROL';
-  } 
+  }
 
   const engine = new SnakeBackgroundEngine(canvas, {
     gridSize: 36,
     auraUnits: 5,
     onStateChange: renderControlPrompt
   });
+
+  window.__snakeEngine = engine;
+  window.__PORTFOLIO_ENGINE__ = engine;
 
   engine.start();
 
@@ -59,6 +70,7 @@ function initPortfolioEngine() {
     const key = e.key.toLowerCase();
 
     if (e.code === 'Space' || key === ' ') {
+      if (isTourElement(e.target)) return;
       e.preventDefault();
       if (engine.getState().mode === 'ai') {
         engine.setMode('player');
@@ -90,8 +102,6 @@ function initPortfolioEngine() {
   window.addEventListener('blur', () => {
     CONTROL_KEYS.forEach((k) => engine.setKeyState(k, false));
   });
-
-  window.__PORTFOLIO_ENGINE__ = engine;
 }
 
 if (document.readyState === 'loading') {

@@ -118,6 +118,7 @@ export class SnakeBackgroundEngine {
     this.lightCanvas = document.createElement('canvas');
     this.lightCtx = this.lightCanvas.getContext('2d');
     this.lightScale = 0.5;
+    
 
     // Configurable visual & physics constants
     this.config = {
@@ -425,6 +426,29 @@ export class SnakeBackgroundEngine {
       y: row * this.config.gridSize + this.config.gridSize * 0.5
     };
   }
+
+/**
+   * Returns live viewport coordinates (CSS px) for the snake head and solar star
+   * so external guides can track them accurately without touching engine physics.
+   */
+  getVisualTargets() {
+    const head = this.segments[0] || { x: this.width * 0.5, y: this.height * 0.5 };
+    return {
+      snake: {
+        x: head.x,
+        y: head.y,
+        heading: this.heading
+      },
+      star: {
+        x: this.node.x,
+        y: this.node.y,
+        radius: this.config.gridSize * 0.45
+      },
+      mode: this.mode
+    };
+  }
+
+
 
   /**
    * Computes an 8-directional A* path with soft body-avoidance penalties
@@ -951,48 +975,176 @@ export class SnakeBackgroundEngine {
     mainCtx.restore();
   }
 
-  /**
-   * Renders the solar-yellow energy node with multi-layered bloom and orbital pulse.
+/**
+   * Renders the energy node as a blazing star/sun with intense brightness,
+   * shooting radial rays, fiery solar surface, and coronal prominence loops.
    */
   _renderEnergyNode(ctx) {
     const { x, y, pulsePhase, spawnAnim } = this.node;
     const scale = 0.2 + 0.8 * (1 - Math.pow(1 - spawnAnim, 3));
-    const breathe = 1 + Math.sin(pulsePhase) * 0.12;
-    const outerRadius = this.config.gridSize * 2.35 * breathe * scale;
+    const t = this.elapsedTime;
+    const breathe = 1 + Math.sin(pulsePhase) * 0.06;
+    const sunR = this.config.gridSize * 0.45 * breathe * scale;
 
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
 
-    // Wide atmospheric solar bloom
-    const outerBloom = ctx.createRadialGradient(x, y, 1, x, y, outerRadius);
-    outerBloom.addColorStop(0, 'rgba(254, 249, 195, 0.95)');
-    outerBloom.addColorStop(0.14, 'rgba(250, 204, 21, 0.65)');
-    outerBloom.addColorStop(0.42, 'rgba(234, 179, 8, 0.20)');
-    outerBloom.addColorStop(1, 'rgba(234, 179, 8, 0)');
+    // 1. Intense Wide Solar Bloom
+    const haloR = sunR * 5.2;
+    const haloGrad = ctx.createRadialGradient(x, y, sunR * 0.3, x, y, haloR);
+    haloGrad.addColorStop(0, 'rgba(255, 252, 220, 0.90)');
+    haloGrad.addColorStop(0.18, 'rgba(253, 224, 71, 0.58)');
+    haloGrad.addColorStop(0.42, 'rgba(249, 115, 22, 0.26)');
+    haloGrad.addColorStop(0.72, 'rgba(194, 65, 12, 0.08)');
+    haloGrad.addColorStop(1, 'rgba(124, 45, 18, 0)');
 
-    ctx.fillStyle = outerBloom;
+    ctx.fillStyle = haloGrad;
     ctx.beginPath();
-    ctx.arc(x, y, outerRadius, 0, TWO_PI);
+    ctx.arc(x, y, haloR, 0, TWO_PI);
     ctx.fill();
 
-    // Precision orbital telemetry ring
-    const ringRadius = (13 + Math.sin(pulsePhase * 0.8) * 3.5) * scale;
-    ctx.strokeStyle = 'rgba(254, 240, 138, 0.42)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(x, y, ringRadius, 0, TWO_PI);
-    ctx.stroke();
+    // 2. Shooting Star / Sun Rays (pulsing tapered light beams)
+    const rayCount = 20;
+    for (let i = 0; i < rayCount; i++) {
+      const isPrimary = i % 5 === 0;
+      const baseAngle = (i / rayCount) * TWO_PI + t * 0.08;
+      const pulse = 0.78 + 0.32 * Math.sin(t * 2.8 + i * 1.9);
+      const rayLen = sunR * (isPrimary ? 4.4 : 2.75) * pulse;
+      const halfSpread = isPrimary ? 0.095 : 0.065;
 
-    // Radiant white-gold core
-    ctx.fillStyle = '#fef9c3';
+      const x1 = x + Math.cos(baseAngle - halfSpread) * (sunR * 0.55);
+      const y1 = y + Math.sin(baseAngle - halfSpread) * (sunR * 0.55);
+      const x2 = x + Math.cos(baseAngle + halfSpread) * (sunR * 0.55);
+      const y2 = y + Math.sin(baseAngle + halfSpread) * (sunR * 0.55);
+      const tipX = x + Math.cos(baseAngle) * rayLen;
+      const tipY = y + Math.sin(baseAngle) * rayLen;
+
+      const rayGrad = ctx.createRadialGradient(x, y, sunR * 0.4, x, y, rayLen);
+      rayGrad.addColorStop(0, isPrimary ? 'rgba(255, 255, 240, 0.85)' : 'rgba(254, 240, 138, 0.62)');
+      rayGrad.addColorStop(0.45, isPrimary ? 'rgba(250, 204, 21, 0.42)' : 'rgba(249, 115, 22, 0.24)');
+      rayGrad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+
+      ctx.fillStyle = rayGrad;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(tipX, tipY);
+      ctx.lineTo(x2, y2);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 3. Looping Solar Prominences (Coronal Arcs)
+    const loops = [
+      { angle: -2.45 + Math.sin(t * 0.35) * 0.08, reach: 1.85, spread: 0.42 },
+      { angle: 0.72 + Math.cos(t * 0.3) * 0.08, reach: 1.78, spread: 0.38 }
+    ];
+
+    for (let i = 0; i < loops.length; i++) {
+      const lp = loops[i];
+      const flutter = Math.sin(t * 2.1 + i * 2.4) * 0.08;
+      const a1 = lp.angle - lp.spread * 0.5;
+      const a2 = lp.angle + lp.spread * 0.5;
+
+      const sx = x + Math.cos(a1) * (sunR * 0.95);
+      const sy = y + Math.sin(a1) * (sunR * 0.95);
+      const ex = x + Math.cos(a2) * (sunR * 0.95);
+      const ey = y + Math.sin(a2) * (sunR * 0.95);
+
+      const c1x = x + Math.cos(a1 - 0.18 + flutter) * (sunR * lp.reach);
+      const c1y = y + Math.sin(a1 - 0.18 + flutter) * (sunR * lp.reach);
+      const c2x = x + Math.cos(a2 + 0.18 - flutter) * (sunR * lp.reach);
+      const c2y = y + Math.sin(a2 + 0.18 - flutter) * (sunR * lp.reach);
+
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.65)';
+      ctx.lineWidth = Math.max(2.2, sunR * 0.24);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.bezierCurveTo(c1x, c1y, c2x, c2y, ex, ey);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+      ctx.lineWidth = Math.max(1.0, sunR * 0.09);
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.bezierCurveTo(c1x, c1y, c2x, c2y, ex, ey);
+      ctx.stroke();
+    }
+
+    // 4. Clipped Bright Textured Solar Disc
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.beginPath();
+    ctx.arc(x, y, sunR, 0, TWO_PI);
+    ctx.clip();
+
+    const discGrad = ctx.createRadialGradient(x, y, sunR * 0.05, x, y, sunR);
+    discGrad.addColorStop(0, '#fef9c3');
+    discGrad.addColorStop(0.45, '#facc15');
+    discGrad.addColorStop(0.82, '#f97316');
+    discGrad.addColorStop(1, '#fef08a');
+    ctx.fillStyle = discGrad;
+    ctx.fillRect(x - sunR, y - sunR, sunR * 2, sunR * 2);
+
+    // Subtle fiery granulation cells
+    for (let i = 0; i < 9; i++) {
+      const a = i * 2.39996 + t * 0.18;
+      const dist = ((i * 0.37) % 0.75) * sunR;
+      const cx = x + Math.cos(a) * dist;
+      const cy = y + Math.sin(a) * dist;
+      const cellR = sunR * (0.2 + (i % 3) * 0.07);
+
+      const cellGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, cellR);
+      cellGrad.addColorStop(0, 'rgba(194, 65, 12, 0.42)');
+      cellGrad.addColorStop(1, 'rgba(194, 65, 12, 0)');
+      ctx.fillStyle = cellGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, cellR, 0, TWO_PI);
+      ctx.fill();
+    }
+
+    // White-hot surface flares
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 8; i++) {
+      const a = i * 1.9 + Math.sin(t * 0.6 + i) * 0.25;
+      const dist = (0.1 + ((i * 0.28) % 0.58)) * sunR;
+      const fx = x + Math.cos(a) * dist;
+      const fy = y + Math.sin(a) * dist;
+      const flareR = sunR * (0.18 + (i % 3) * 0.07);
+
+      const flareGrad = ctx.createRadialGradient(fx, fy, 0, fx, fy, flareR);
+      flareGrad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+      flareGrad.addColorStop(0.45, 'rgba(254, 240, 138, 0.65)');
+      flareGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+
+      ctx.fillStyle = flareGrad;
+      ctx.beginPath();
+      ctx.arc(fx, fy, flareR, 0, TWO_PI);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 5. Blazing Core Glare & Glowing Rim
+    const coreGrad = ctx.createRadialGradient(x, y, 0, x, y, sunR * 0.95);
+    coreGrad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+    coreGrad.addColorStop(0.4, 'rgba(254, 249, 195, 0.35)');
+    coreGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+    ctx.fillStyle = coreGrad;
+    ctx.beginPath();
+    ctx.arc(x, y, sunR * 0.95, 0, TWO_PI);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(255, 255, 240, 0.95)';
+    ctx.lineWidth = 1.6;
     ctx.shadowColor = '#facc15';
     ctx.shadowBlur = 18;
     ctx.beginPath();
-    ctx.arc(x, y, 5.5 * scale, 0, TWO_PI);
-    ctx.fill();
+    ctx.arc(x, y, sunR, 0, TWO_PI);
+    ctx.stroke();
 
     ctx.restore();
   }
+
 
   _renderFX(ctx) {
     if (this.particles.length === 0 && this.shockwaves.length === 0) return;
@@ -1022,7 +1174,6 @@ export class SnakeBackgroundEngine {
 
     ctx.restore();
   }
-
   /**
    * Computes anatomical body radius at normalized spine position t in [0, 1].
    * Creates a sculpted head, subtle neck taper, full torso, and pointed tail.
